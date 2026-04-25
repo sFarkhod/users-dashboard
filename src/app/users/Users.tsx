@@ -10,6 +10,9 @@ import { UsersErrorState } from "@/features/users/components/UsersErrorState";
 import { UsersTable } from "@/features/users/components/UserTable";
 import { UsersPagination } from "@/features/users/components/UserPagination";
 import { useRouter, useSearchParams } from "next/navigation";
+import { User } from "@/features/users/types";
+import { UserModal } from "@/features/users/components/UserModal";
+import { Input } from "@/components/ui/Input";
 
 interface SortState {
   field: string;
@@ -31,6 +34,7 @@ export default function Users() {
     field: initialSortField,
     order: initialOrder,
   });
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
   const limit = 10;
   const debouncedSearch = useDebounce(search, 400);
@@ -99,8 +103,8 @@ export default function Users() {
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-4">Users Dashboard</h1>
 
-      <input
-        className="border p-2 mb-4 w-full max-w-sm"
+      <Input
+        className="mb-4 max-w-sm"
         placeholder="Search users..."
         value={search}
         onChange={(e) => {
@@ -111,7 +115,7 @@ export default function Users() {
 
       {isLoading && <UsersTableSkeleton />}
       {isError && <UsersErrorState />}
-      {isEmpty && <UsersEmptyState />}
+      {isEmpty && !isError && <UsersEmptyState />}
 
       {!isLoading && !isError && users.length > 0 && (
         <div className="relative">
@@ -121,13 +125,22 @@ export default function Users() {
             </div>
           )}
 
-          <UsersTable users={users} sort={sort} onSort={handleSort} />
+          <UsersTable
+            users={users}
+            sort={sort}
+            onSort={handleSort}
+            onRowClick={setSelectedUser}
+          />
 
           <div className="flex items-center justify-between mt-4">
             <span className="text-sm text-gray-500">Page {page + 1}</span>
             <UsersPagination page={page} setPage={setPage} />
           </div>
         </div>
+      )}
+
+      {selectedUser && (
+        <UserModal user={selectedUser} onClose={() => setSelectedUser(null)} />
       )}
     </div>
   );

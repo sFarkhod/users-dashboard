@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/Button";
+
 interface Props {
   page: number;
   setPage: (value: number | ((prev: number) => number)) => void;
@@ -6,20 +8,17 @@ interface Props {
 export function UsersPagination({ page, setPage }: Props) {
   return (
     <div className="flex gap-2 mt-4">
-      <button
-        className="px-3 py-1 border rounded"
+      <Button
+        variant="secondary"
         disabled={page === 0}
-        onClick={() => setPage((p) => Math.max(p - 1, 0))}
+        onClick={() => setPage((p) => p - 1)}
       >
         Prev
-      </button>
+      </Button>
 
-      <button
-        className="px-3 py-1 border rounded"
-        onClick={() => setPage((p) => p + 1)}
-      >
+      <Button variant="secondary" onClick={() => setPage((p) => p + 1)}>
         Next
-      </button>
+      </Button>
     </div>
   );
 }

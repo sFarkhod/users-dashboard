@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Users Dashboard
 
-## Getting Started
+## Overview
+This project is a **Users Dashboard** built with **Next.js (App Router), React, and TypeScript**.  
+It demonstrates real-world frontend engineering practices including data fetching, state management, UX patterns, and performance optimizations.
 
-First, run the development server:
+The goal of this project was not just to display data, but to build a **production-like UI experience** similar to real admin dashboards.
 
+---
+
+### Core Features
+- Users list from API (https://dummyjson.com/users)
+- Search with debounce
+- Sorting (3-state: asc → desc → reset)
+- Pagination
+- URL Sync (page, search, sort)
+- Responsive design
+
+### UX Improvements
+- Skeleton loading (instead of spinner)
+- Empty state
+- Error state
+- Sticky table header
+- Loading overlay on data updates
+- Mobile-friendly table (scroll handling)
+
+### Advanced Behavior
+- URL is the **single source of truth**
+- Back/forward navigation works correctly
+- Shareable filtered links
+- Optimized re-renders
+
+### Interaction Features
+- Row click → User details modal
+- Local UI state separation (server vs client)
+
+---
+
+## Tech Stack
+
+- **Next.js (App Router)**
+- **React**
+- **TypeScript**
+- **React Query (TanStack Query)**
+- **Tailwind CSS**
+
+---
+
+## How to Run
+
+### 1. Clone repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/sFarkhod/users-dashboard.git
+cd users-dashboard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Run development server
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Open in browser
+```
+http://localhost:3000/users
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure (simplified)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/
+    users/
+      page.tsx
+      Users.tsx
+  features/
+    users/
+      components/
+      hooks/
+      api.ts
+      types.ts
+  lib/
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Key Engineering Decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. URL Sync
+Pagination, search, and sorting are stored in URL query params:
+```
+/users?page=2&search=john&sort=age&order=desc
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This allows:
+- state persistence on refresh
+- shareable links
+- proper browser navigation
+
+---
+
+### 2. 0-based vs 1-based pagination
+- Internal state → 0-based
+- URL → 1-based
+
+This ensures better UX while keeping logic simple.
+
+---
+
+### 3. Separation of Concerns
+- API layer
+- hooks (data fetching)
+- UI components
+- page-level orchestration
+
+---
+
+### 4. Loading Strategy
+- `isLoading` → initial load (skeleton)
+- `isFetching` → background updates (overlay)
+
+---
+
+## What Was NOT Implemented (Intentionally)
+
+These were intentionally skipped to avoid overengineering:
+
+### Authentication
+- Not required for the task
+- Would add unnecessary complexity
+- Focus kept on dashboard UX
+
+---
+
+### Full CRUD with persistent backend
+- API used is mock (dummyjson)
+- DELETE does not persist
+- Implemented UI-first approach instead
+
+---
+
+### Global state management (Redux/Zustand)
+- Not needed for this scope
+- React Query + local state is sufficient
+
+---
+
+### Design system / theming
+- Could be added, but not critical for task
+
+---
+
+### Testing (unit/e2e)
+- Valuable in production
+- Skipped due to time constraints
+
+---
+
+## Possible Improvements
+
+- Toast notifications (instead of alert)
+- Optimistic mutations with React Query
+- Highlight search matches
+- User delete with undo
+- Animations (Framer Motion)
+- Accessibility improvements (ARIA, keyboard nav)
+- Dark mode
+- Column resizing / advanced table features
+
+---
+
+## 📬 Contact
+
+Farkhod Sokhibov  
+📧 sokhibovfarkhod@gmail.com
